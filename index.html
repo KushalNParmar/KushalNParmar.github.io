@@ -53,9 +53,9 @@
         left: 50%;
         z-index: 20;
         display: grid;
-        grid-template-columns: repeat(3, minmax(76px, 1fr));
+        grid-template-columns: repeat(4, minmax(72px, 1fr));
         gap: 4px;
-        width: min(340px, calc(100vw - 28px));
+        width: min(400px, calc(100vw - 28px));
         padding: 5px;
         overflow: hidden;
         border: 1px solid var(--control-border);
@@ -509,6 +509,13 @@
         >
           Skin Analysis
         </button>
+        <button
+          class="experience-intro-button"
+          data-intro-experience="nail"
+          type="button"
+        >
+          Nail
+        </button>
       </div>
     </section>
 
@@ -542,6 +549,14 @@
         disabled
       >
         Skin
+      </button>
+      <button
+        class="experience-button"
+        data-experience="nail"
+        type="button"
+        disabled
+      >
+        Nail
       </button>
     </nav>
     <p
@@ -617,6 +632,7 @@
           makeup: "Makeup",
           hair: "Hair",
           skin: "Skin Analysis",
+          nail: "Nail",
         };
 
         const experienceCalls = glamar
@@ -628,6 +644,10 @@
               hair: () =>
                 glamar.setExperience("vto", {
                   category: "hair",
+                }),
+              nail: () =>
+                glamar.setExperience("vto", {
+                  category: "nail",
                 }),
               skin: () =>
                 glamar.setExperience("skinAnalysis", {
@@ -782,9 +802,12 @@
           if (experience === "makeup" || experience === "hair") {
             return target === experience;
           }
+          if (experience === "nail") {
+            return target === "nail";
+          }
           if (experience === "vto") {
-            if (target !== "makeup" && target !== "hair") return false;
-            if (category === "makeup" || category === "hair") {
+            if (!["makeup", "hair", "nail"].includes(target)) return false;
+            if (["makeup", "hair", "nail"].includes(category)) {
               return target === category;
             }
 
