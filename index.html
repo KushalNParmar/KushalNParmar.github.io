@@ -500,7 +500,14 @@
           data-intro-experience="makeup"
           type="button"
         >
-          VTO
+          Makeup
+        </button>
+        <button
+          class="experience-intro-button"
+          data-intro-experience="hair"
+          type="button"
+        >
+          Hair
         </button>
         <button
           class="experience-intro-button"
@@ -599,7 +606,7 @@
         const params = new URLSearchParams(window.location.search);
         const accessKey = params.get("accessKey") || DEFAULT_API_KEY;
         const version = params.get("version");
-        const debugText = params.get("debug") === "true";
+        const debugText = params.get("debug") !== "false";
         const cameraSync = params.get("cameraSync");
         const sdkHost = document.getElementById("GlamAR-module");
         const controls = document.querySelector(".experience-controls");
@@ -813,7 +820,7 @@
 
             // The current GlamAR wrapper reports only the VTO family on a
             // successful change. Requests are serialized locally, so the
-            // active Makeup/Hair request identifies the selected category.
+            // active Makeup/Hair/Nail request identifies the selected category.
             return true;
           }
 
